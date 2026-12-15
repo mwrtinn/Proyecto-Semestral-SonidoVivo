@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import { ProductosProvider } from './context/ProductosContext';
@@ -22,6 +23,7 @@ import NoEncontrada from './pages/NoEncontrada';
 import SinPermiso from './pages/SinPermiso';
 import AdminUsuarios from './pages/AdminUsuarios';
 import AdminProductos from './pages/AdminProductos';
+import AdminPedidos from './pages/AdminPedidos';
 
 function App() {
   return (
@@ -50,7 +52,7 @@ function App() {
                   element={<Login />}
                 />
 
-                {/* Registro de usuarios */}
+                {/* Registro */}
                 <Route
                   path="/registro"
                   element={<Registro />}
@@ -74,17 +76,17 @@ function App() {
                   element={<DetalleProducto />}
                 />
 
-                {/* Carrito de compras */}
+                {/* Carrito */}
                 <Route
                   path="/carrito"
                   element={<Carrito />}
                 />
 
-                {/* Confirmación de compra */}
+                {/* Checkout exclusivo del Cliente */}
                 <Route
                   path="/checkout"
                   element={
-                    <RutaProtegida>
+                    <RutaProtegida roles={['Cliente']}>
                       <Checkout />
                     </RutaProtegida>
                   }
@@ -94,7 +96,9 @@ function App() {
                 <Route
                   path="/compra-exitosa"
                   element={
-                    <ResultadoCompra exito={true} />
+                    <RutaProtegida roles={['Cliente']}>
+                      <ResultadoCompra exito={true} />
+                    </RutaProtegida>
                   }
                 />
 
@@ -102,15 +106,17 @@ function App() {
                 <Route
                   path="/pago-fallido"
                   element={
-                    <ResultadoCompra exito={false} />
+                    <RutaProtegida roles={['Cliente']}>
+                      <ResultadoCompra exito={false} />
+                    </RutaProtegida>
                   }
                 />
 
-                {/* Historial de pedidos */}
+                {/* Historial exclusivo del Cliente */}
                 <Route
                   path="/mis-pedidos"
                   element={
-                    <RutaProtegida>
+                    <RutaProtegida roles={['Cliente']}>
                       <MisPedidos />
                     </RutaProtegida>
                   }
@@ -132,6 +138,18 @@ function App() {
                   element={
                     <RutaProtegida roles={['Administrador']}>
                       <AdminProductos />
+                    </RutaProtegida>
+                  }
+                />
+
+                {/* Administración de pedidos */}
+                <Route
+                  path="/admin/pedidos"
+                  element={
+                    <RutaProtegida
+                      roles={['Administrador', 'Vendedor']}
+                    >
+                      <AdminPedidos />
                     </RutaProtegida>
                   }
                 />
